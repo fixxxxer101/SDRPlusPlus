@@ -51,6 +51,11 @@ After that, everything is desktop icons — no terminal:
    decoder ON, new PortAudio sink ON; Airspy / AirspyHF / HackRF /
    PlutoSDR sources OFF. Shorter, cooler build, fewer failure
    points. Flip an option in `install.sh` if hardware is added.
+   Note: the DAB decoder needs `libcodec2-dev` (its CMakeLists
+   requires codec2, despite upstream's option text saying it has
+   no dependencies) — the installer includes it; a full audit of
+   every enabled module's requirements on 2026-11-29 confirmed
+   codec2 was the only missing package in the lean set.
 4. Stops the kernel claiming the dongle as a TV tuner:
    blacklists `dvb_usb_rtl28xxu` / `dvb_usb_v2` / `rtl2832` /
    `rtl2830`, installs a udev rule granting `plugdev` access to

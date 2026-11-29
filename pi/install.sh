@@ -162,9 +162,15 @@ log "Build jobs: $JOBS"
 # Dependencies (lean, RTL-SDR-focused; list follows upstream's own
 # docker_builds/debian_* scripts, minus the hardware Clint lacks)
 # ------------------------------------------------------------------
+# libcodec2-dev is REQUIRED by the DAB decoder (its CMakeLists does
+# pkg_check_modules(codec2 REQUIRED)) even though upstream's option
+# text claims the DAB decoder has no dependencies -- found live on
+# the Pi, 2026-11-29: cmake died at dab_decoder without it. A full
+# audit of every enabled module's CMakeLists that same night found
+# codec2 is the ONLY package the lean set was missing.
 DEPS="build-essential cmake git pkg-config \
 libfftw3-dev libglfw3-dev libglew-dev $VOLK_PKG libzstd-dev libspdlog-dev \
-librtaudio-dev portaudio19-dev \
+librtaudio-dev portaudio19-dev libcodec2-dev \
 librtlsdr-dev rtl-sdr"
 
 log "Installing build/runtime dependencies..."
