@@ -21,8 +21,14 @@ Update flow: Sync fork (`master`) → merge `master` into
 The fork is public, so the Pi needs **no key or login** to install:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fixxxxer101/SDRPlusPlus/refs/heads/Gh0st/custom/pi/install.sh | bash
+curl -fsSL -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/fixxxxer101/SDRPlusPlus/contents/pi/install.sh?ref=Gh0st/custom" | bash
 ```
+
+(That's the GitHub contents API form, on purpose: the branch name
+contains a slash, which makes `raw.githubusercontent.com` URLs
+intermittently 404. The API takes the branch as an explicit
+`?ref=` parameter and is reliable. If a run ever does fail with a
+404, just run the same command again.)
 
 After that, everything is desktop icons — no terminal:
 
