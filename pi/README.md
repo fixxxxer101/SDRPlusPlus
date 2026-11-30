@@ -12,6 +12,14 @@ this is the Pi build, with room to strap Clint's own stuff on top.
   a one-click fast-forward when upstream moves.
 - `Gh0st/custom` — everything of Clint's lives here: this `pi/`
   folder, future modules, and the local preset pack when it lands.
+  It also carries **one patched upstream file**:
+  `decoder_modules/dab_decoder/src/dab_dsp.h` — upstream passes
+  `phaseDelta` by value to Volk ≥3.1's `rotator2`, which takes a
+  `const lv_32fc_t*`; the patch passes `&phaseDelta`, exactly as
+  SDR++'s own core `frequency_xlator.h` does. Without it the DAB
+  decoder cannot compile on Debian Trixie (Volk 3.x). The patch is
+  marked in the file; if upstream fixes the same line, a future
+  merge resolves trivially.
 
 Update flow: Sync fork (`master`) → merge `master` into
 `Gh0st/custom` → run the update stub on the Pi.
@@ -38,7 +46,14 @@ After that, everything is desktop icons — no terminal:
 
 ## What the installer does
 
-`pi/install.sh` is idempotent — running it again updates.
+`pi/install.sh` is idempotent — and, per Clint's order while the
+build is being proven, it **starts from scratch every run**: the
+clone is reset `--hard` to the `Gh0st/custom` head (local changes
+inside `~/SDRPlusPlus` are discarded — the repo is the source of
+truth, not the Pi's copy) and the build directory is wiped before
+configuring. No stale objects, no half-configured cache, nothing
+carried over between runs. This can be relaxed to incremental
+builds once the build is proven right.
 
 1. Checks the platform (arm64, Debian/Raspberry Pi OS codename) and
    picks the right `libvolk` package (`libvolk2-dev` on Bookworm,

@@ -10,10 +10,14 @@
 # are turned OFF so the build is shorter, cooler and has fewer
 # failure points. The DAB decoder and the PortAudio sink are ON.
 #
-# Idempotent: run it again to update -- it fast-forwards the clone
-# of Gh0st/custom and rebuilds. That is also what the update stub
-# (pi/update.sh, installed as ~/.local/bin/sdrpp-update) runs, after
-# fetching the CURRENT version of this file from GitHub.
+# Idempotent, and FROM SCRATCH every run (Clint's order, 2026-11-29,
+# while the build is being proven): the clone is reset --hard to the
+# branch head (local changes inside the clone are discarded) and the
+# build directory is wiped, so every run is a clean, reproducible
+# build with no stale state masking or causing failures. That is
+# also what the update stub (pi/update.sh, installed as
+# ~/.local/bin/sdrpp-update) runs, after fetching the CURRENT
+# version of this file from GitHub.
 #
 # Usage:
 #   bash install.sh [--dry-run] [--shortcut-only] [--jobs N]
@@ -218,10 +222,10 @@ fi
 # needed for a read-only clone)
 # ------------------------------------------------------------------
 if [ -d "$SRC_DIR/.git" ]; then
-    log "Updating existing clone in $SRC_DIR"
+    log "From scratch: resetting existing clone in $SRC_DIR to origin/$BRANCH (local changes in the clone are discarded)"
     run git -C "$SRC_DIR" fetch origin "$BRANCH"
-    run git -C "$SRC_DIR" checkout "$BRANCH"
-    run git -C "$SRC_DIR" pull --ff-only origin "$BRANCH"
+    run git -C "$SRC_DIR" checkout -f "$BRANCH"
+    run git -C "$SRC_DIR" reset --hard "origin/$BRANCH"
 else
     log "Cloning $REPO_HTTPS (branch $BRANCH) into $SRC_DIR"
     run git clone -b "$BRANCH" "$REPO_HTTPS" "$SRC_DIR"
@@ -231,16 +235,13 @@ fi
 # Build (lean module set) + install
 # ------------------------------------------------------------------
 if [ "$DRY_RUN" -eq 1 ]; then
+    echo "[dry-run] rm -rf $SRC_DIR/build (from-scratch build)"
     echo "[dry-run] cmake configure in $SRC_DIR/build (prefix $PREFIX, RTL-SDR on; Airspy/HackRF/Pluto off; DAB + PortAudio on)"
     echo "[dry-run] make -j$JOBS && $SUDO make install && $SUDO ldconfig"
 else
+    log "From scratch: wiping any previous build directory"
+    rm -rf "$SRC_DIR/build"
     mkdir -p "$SRC_DIR/build"
-    if [ -f "$SRC_DIR/build/CMakeCache.txt" ] && \
-       ! grep -q "CMAKE_INSTALL_PREFIX:PATH=$PREFIX" "$SRC_DIR/build/CMakeCache.txt"; then
-        log "Install prefix changed; wiping stale build directory"
-        rm -rf "$SRC_DIR/build"
-        mkdir -p "$SRC_DIR/build"
-    fi
     cd "$SRC_DIR/build"
     cmake .. \
         -DCMAKE_BUILD_TYPE=Release \
