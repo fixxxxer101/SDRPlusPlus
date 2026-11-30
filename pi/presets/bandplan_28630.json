@@ -1,0 +1,141 @@
+{
+  "name": "Gh0st 28630",
+  "country_name": "United States (28630 — Granite Falls / Lenoir / Hickory, NC)",
+  "country_code": "US",
+  "author_name": "Gh0st / Vox",
+  "author_url": "https://github.com/fixxxxer101/SDRPlusPlus",
+  "bands": [
+    {
+      "name": "AM Broadcast",
+      "type": "broadcast",
+      "start": 530000,
+      "end": 1700000
+    },
+    {
+      "name": "NDB Beacons",
+      "type": "aviation",
+      "start": 190000,
+      "end": 530000
+    },
+    {
+      "name": "CB Radio",
+      "type": "cb",
+      "start": 26965000,
+      "end": 27405000
+    },
+    {
+      "name": "6m Ham",
+      "type": "amateur",
+      "start": 50000000,
+      "end": 54000000
+    },
+    {
+      "name": "FM Broadcast",
+      "type": "broadcast",
+      "start": 88000000,
+      "end": 108000000
+    },
+    {
+      "name": "VOR / ILS Beacons",
+      "type": "aviation",
+      "start": 108000000,
+      "end": 118000000
+    },
+    {
+      "name": "Airband Voice",
+      "type": "aviation",
+      "start": 118000000,
+      "end": 137000000
+    },
+    {
+      "name": "Weather Satellites",
+      "type": "weather",
+      "start": 137000000,
+      "end": 138000000
+    },
+    {
+      "name": "2m Ham",
+      "type": "amateur",
+      "start": 144000000,
+      "end": 148000000
+    },
+    {
+      "name": "MURS",
+      "type": "utility",
+      "start": 151820000,
+      "end": 154600000
+    },
+    {
+      "name": "Marine VHF",
+      "type": "marine",
+      "start": 156000000,
+      "end": 162000000
+    },
+    {
+      "name": "Railroad",
+      "type": "utility",
+      "start": 160209000,
+      "end": 161565000
+    },
+    {
+      "name": "NOAA Weather Radio",
+      "type": "weather",
+      "start": 162400000,
+      "end": 162550000
+    },
+    {
+      "name": "1.25m Ham",
+      "type": "amateur",
+      "start": 219000000,
+      "end": 225000000
+    },
+    {
+      "name": "70cm Ham",
+      "type": "amateur",
+      "start": 420000000,
+      "end": 450000000
+    },
+    {
+      "name": "ISM Sensors 433",
+      "type": "utility",
+      "start": 433050000,
+      "end": 434790000
+    },
+    {
+      "name": "FRS / GMRS (462)",
+      "type": "utility",
+      "start": 462537500,
+      "end": 462737500
+    },
+    {
+      "name": "FRS (467)",
+      "type": "utility",
+      "start": 467537500,
+      "end": 467737500
+    },
+    {
+      "name": "TV (ATSC)",
+      "type": "broadcast",
+      "start": 470000000,
+      "end": 608000000
+    },
+    {
+      "name": "NC VIPER Public Safety",
+      "type": "public_safety",
+      "start": 851000000,
+      "end": 869000000
+    },
+    {
+      "name": "ISM / LoRa 915",
+      "type": "utility",
+      "start": 902000000,
+      "end": 928000000
+    },
+    {
+      "name": "ADS-B Aircraft",
+      "type": "aviation",
+      "start": 1089500000,
+      "end": 1090500000
+    }
+  ]
+}

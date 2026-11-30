@@ -11,7 +11,7 @@ this is the Pi build, with room to strap Clint's own stuff on top.
   **Never commit to it.** That is what keeps GitHub's *Sync fork*
   a one-click fast-forward when upstream moves.
 - `Gh0st/custom` — everything of Clint's lives here: this `pi/`
-  folder, future modules, and the local preset pack when it lands.
+  folder, future modules, and the local preset pack (`pi/presets/`).
   It also carries **one patched upstream file**:
   `decoder_modules/dab_decoder/src/dab_dsp.h` — upstream passes
   `phaseDelta` by value to Volk ≥3.1's `rotator2`, which takes a
@@ -84,6 +84,7 @@ builds once the build is proven right.
 6. Installs the update stub to `~/.local/bin/sdrpp-update` and
    writes the **SDR++** and **SDR++ Update** desktop + menu
    shortcuts.
+7. Applies the **Gh0st 28630 preset pack** (see below).
 
 Build time on the Pi 5 is a while, and it will get warm — that's
 the compile, not a fault. Jobs auto-scale down if RAM is tight;
@@ -91,7 +92,43 @@ override with `SDRPP_JOBS=N`.
 
 Useful flags: `--dry-run` (print every system/build command, change
 nothing except the shortcut files), `--shortcut-only`,
+`--presets-only` (apply just the preset pack, no rebuild),
 `--jobs N`.
+
+## The Gh0st 28630 preset pack (`pi/presets/`)
+
+Local frequencies for Granite Falls / Lenoir / Hickory, NC (28630),
+verified 2026-11-29 (FCC, NWS, ARISS/AMSAT, FAA via AirNav,
+RepeaterBook, RadioReference). `frequencies.json` is the source
+dataset; `generate.py` turns it into the two files SDR++ consumes:
+
+- `bandplan_28630.json` — a bandplan named **Gh0st 28630**: 22 bands
+  shading the waterfall by service (FM, airband, NOAA WX, CB, ham,
+  marine, NC VIPER…). Installed to
+  `<prefix>/share/sdrpp/bandplans/` and selected in the config,
+  with colours merged in for the non-stock band types.
+- `bookmarks.json` — 12 frequency-manager lists, 132 bookmarks:
+  NOAA Weather Radio (Linville WNG538 is Caldwell's primary),
+  ISS & satellites, Hickory/Charlotte aviation + VOR/ILS beacons,
+  local ham repeaters, the analog public-safety leftovers, local
+  FM stations, marine, interesting signals — plus **every CB
+  channel (1–40), every FRS/GMRS channel (1–22) and all 5 MURS
+  channels**, each one labelled. Lists are set to show on the
+  waterfall, so the marks are visible while tuning.
+
+Bookmarks exclude what the dongle cannot hear: AM broadcast and
+the NDB beacons sit below its ~24 MHz floor, and the NOAA APT
+satellites were decommissioned in 2025 — those live on the printed
+chart and in `frequencies.json`, not in the radio.
+
+Applying the pack **merges**: pack lists are refreshed, lists the
+user made themselves are preserved, and both config files are
+backed up (`.bak-<timestamp>`) before anything is written. To
+apply just the pack without a rebuild:
+
+```sh
+~/.local/bin/sdrpp-update --presets-only
+```
 
 ## Current Update Logic
 
@@ -116,9 +153,10 @@ and runs that. The updater is therefore never one update behind.
 
 ## Not in this build (yet)
 
-- The local preset pack (FM stations for 28630, NOAA weather,
-  CB 1–40 labelled, airband, FRS/GMRS, ham repeaters, Caldwell
-  County public safety notes) — a separate piece of work on this
-  branch, as config the installer will seed once it exists.
+- A compiled binary package (`.deb` on a GitHub Release) so other
+  Pis could skip the source build — possible, and the upstream
+  `make_debian_package.sh` is the obvious tool for it, but it is
+  **still in planning** (per-OS packages, release flow, installer
+  download-first logic all still to be decided). Not bolted on yet.
 - No automatic sync watcher. Updates happen when Clint taps the
   SDR++ Update icon, per his standing rule.

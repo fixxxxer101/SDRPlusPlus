@@ -1,0 +1,724 @@
+{
+  "lists": {
+    "NOAA Weather Radio": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "WX5 — Linville WNG538 (Caldwell primary)": {
+          "frequency": 162450000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX6 — Mount Jefferson WNG588 (Caldwell)": {
+          "frequency": 162500000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX3 — Charlotte WXL70": {
+          "frequency": 162475000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX2 — Asheville WXL56": {
+          "frequency": 162400000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX1": {
+          "frequency": 162550000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX4": {
+          "frequency": 162425000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "WX7": {
+          "frequency": 162525000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "ISS & Satellites": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "ISS voice / SSTV downlink": {
+          "frequency": 145800000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "ISS crossband repeater downlink": {
+          "frequency": 437800000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "ISS APRS digipeater": {
+          "frequency": 145825000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "ISS APRS (UHF, testing 2026)": {
+          "frequency": 437825000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "ISS SSTV events (new freq)": {
+          "frequency": 437550000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Meteor-M2-3 / M2-4 LRPT": {
+          "frequency": 137900000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Meteor-M2-3 / M2-4 LRPT (alt)": {
+          "frequency": 137100000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "Aviation — Hickory & Charlotte": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "Hickory Tower / CTAF (KHKY)": {
+          "frequency": 128150000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Hickory Ground / Clearance (KHKY)": {
+          "frequency": 121700000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Hickory ASOS weather (KHKY)": {
+          "frequency": 118325000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Atlanta Center — Hickory approach/departure": {
+          "frequency": 125150000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Morganton AWOS (MRN)": {
+          "frequency": 124175000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Charlotte ATIS arrivals (KCLT)": {
+          "frequency": 121150000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Charlotte ATIS departures (KCLT)": {
+          "frequency": 132100000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Charlotte Tower (KCLT)": {
+          "frequency": 118100000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Charlotte Approach (from S/W, low)": {
+          "frequency": 120050000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Charlotte Approach (from N, low)": {
+          "frequency": 134750000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Air emergency / guard": {
+          "frequency": 121500000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "UNICOM (untowered fields)": {
+          "frequency": 122800000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "Air-to-air": {
+          "frequency": 123450000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "ACARS data": {
+          "frequency": 131550000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "ADS-B aircraft transponders": {
+          "frequency": 1090000000,
+          "bandwidth": 1500000,
+          "mode": 7
+        }
+      }
+    },
+    "Aviation — Beacons (VOR / ILS)": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "VOR — Barretts Mountain (BZM)": {
+          "frequency": 113750000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "VOR — Charlotte (CLT)": {
+          "frequency": 115000000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "VOR — Spartanburg (SPA)": {
+          "frequency": 115700000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "ILS localizer — CLT RWY 18L": {
+          "frequency": 110350000,
+          "bandwidth": 8330,
+          "mode": 2
+        },
+        "ILS localizer — CLT RWY 36R": {
+          "frequency": 108900000,
+          "bandwidth": 8330,
+          "mode": 2
+        }
+      }
+    },
+    "Ham Radio — Local Repeaters & Calling": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "Lenoir repeater 146.625- (94.8)": {
+          "frequency": 146625000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Hibriten Mtn repeater 147.330+ (141.3)": {
+          "frequency": 147330000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Lenoir repeater 444.850+ (151.4)": {
+          "frequency": 444850000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Lenoir repeater 224.160": {
+          "frequency": 224160000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Newton repeater 147.075+ (88.5)": {
+          "frequency": 147075000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Barrett Mtn repeater 146.850": {
+          "frequency": 146850000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Alexander ARES 147.195+ (94.8)": {
+          "frequency": 147195000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "2m calling (simplex)": {
+          "frequency": 146520000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "70cm calling (simplex)": {
+          "frequency": 446000000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "APRS (position packets)": {
+          "frequency": 144390000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "Local Public Safety (analog leftovers)": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "Caldwell Fire Dispatch 154.190 (151.4)": {
+          "frequency": 154190000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Lenoir Police 155.640 (192.8)": {
+          "frequency": 155640000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Lenoir Fire Dispatch 151.025 (151.4)": {
+          "frequency": 151025000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "FM Radio — Local Stations": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "WJYJ 88.1 Hickory — Southern gospel": {
+          "frequency": 88100000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WNCW 88.7 Spindale — public radio": {
+          "frequency": 88700000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WRYN 89.1 Hickory — Christian": {
+          "frequency": 89100000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WDAV 89.9 Davidson — classical": {
+          "frequency": 89900000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WFHE 90.3 Hickory": {
+          "frequency": 90300000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WMNC 92.1 Morganton — country": {
+          "frequency": 92100000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "W234DG 94.7 translator — adult contemporary": {
+          "frequency": 94700000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WXRC 95.7 Hickory — classic hits (100 kW)": {
+          "frequency": 95700000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WLKO 102.9 The Lake — Hickory": {
+          "frequency": 102900000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WKVS 103.3 Lenoir — country (Kicks)": {
+          "frequency": 103300000,
+          "bandwidth": 200000,
+          "mode": 1
+        },
+        "WKGX 104.5 FM translator — Classic Hits 104.5, Lenoir": {
+          "frequency": 104500000,
+          "bandwidth": 200000,
+          "mode": 1
+        }
+      }
+    },
+    "Marine VHF": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "Ch 16 — distress & calling": {
+          "frequency": 156800000,
+          "bandwidth": 25000,
+          "mode": 0
+        },
+        "Ch 68 — recreational working": {
+          "frequency": 156425000,
+          "bandwidth": 25000,
+          "mode": 0
+        },
+        "Ch 22A — Coast Guard liaison": {
+          "frequency": 157100000,
+          "bandwidth": 25000,
+          "mode": 0
+        }
+      }
+    },
+    "Interesting Signals": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "433.92 MHz — remotes, weather sensors, TPMS": {
+          "frequency": 433920000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "315 MHz — key fobs, TPMS": {
+          "frequency": 315000000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "915 MHz — ISM / LoRa / meters": {
+          "frequency": 915000000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "Pagers (POCSAG) 929.6125": {
+          "frequency": 929612500,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "CB Radio — All 40 Channels": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "CB Ch 01 — 26.965 MHz": {
+          "frequency": 26965000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 02 — 26.975 MHz": {
+          "frequency": 26975000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 03 — 26.985 MHz": {
+          "frequency": 26985000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 04 — 27.005 MHz": {
+          "frequency": 27005000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 05 — 27.015 MHz": {
+          "frequency": 27015000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 06 — 27.025 MHz": {
+          "frequency": 27025000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 07 — 27.035 MHz": {
+          "frequency": 27035000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 08 — 27.055 MHz": {
+          "frequency": 27055000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 09 — 27.065 MHz — Emergency / traveler assistance only": {
+          "frequency": 27065000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 10 — 27.075 MHz": {
+          "frequency": 27075000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 11 — 27.085 MHz": {
+          "frequency": 27085000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 12 — 27.105 MHz": {
+          "frequency": 27105000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 13 — 27.115 MHz": {
+          "frequency": 27115000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 14 — 27.125 MHz": {
+          "frequency": 27125000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 15 — 27.135 MHz": {
+          "frequency": 27135000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 16 — 27.155 MHz": {
+          "frequency": 27155000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 17 — 27.165 MHz": {
+          "frequency": 27165000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 18 — 27.175 MHz": {
+          "frequency": 27175000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 19 — 27.185 MHz — Truckers — the highway channel": {
+          "frequency": 27185000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 20 — 27.205 MHz": {
+          "frequency": 27205000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 21 — 27.215 MHz": {
+          "frequency": 27215000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 22 — 27.225 MHz": {
+          "frequency": 27225000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 23 — 27.255 MHz": {
+          "frequency": 27255000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 24 — 27.235 MHz": {
+          "frequency": 27235000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 25 — 27.245 MHz": {
+          "frequency": 27245000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 26 — 27.265 MHz": {
+          "frequency": 27265000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 27 — 27.275 MHz": {
+          "frequency": 27275000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 28 — 27.285 MHz": {
+          "frequency": 27285000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 29 — 27.295 MHz": {
+          "frequency": 27295000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 30 — 27.305 MHz": {
+          "frequency": 27305000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 31 — 27.315 MHz": {
+          "frequency": 27315000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 32 — 27.325 MHz": {
+          "frequency": 27325000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 33 — 27.335 MHz": {
+          "frequency": 27335000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 34 — 27.345 MHz": {
+          "frequency": 27345000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 35 — 27.355 MHz": {
+          "frequency": 27355000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 36 — 27.365 MHz": {
+          "frequency": 27365000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 37 — 27.375 MHz": {
+          "frequency": 27375000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 38 — 27.385 MHz — SSB (LSB) calling": {
+          "frequency": 27385000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 39 — 27.395 MHz": {
+          "frequency": 27395000,
+          "bandwidth": 10000,
+          "mode": 2
+        },
+        "CB Ch 40 — 27.405 MHz": {
+          "frequency": 27405000,
+          "bandwidth": 10000,
+          "mode": 2
+        }
+      }
+    },
+    "FRS / GMRS — All 22 Channels": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "FRS/GMRS Ch 01 — 462.5625 MHz": {
+          "frequency": 462562500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 02 — 462.5875 MHz": {
+          "frequency": 462587500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 03 — 462.6125 MHz": {
+          "frequency": 462612500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 04 — 462.6375 MHz": {
+          "frequency": 462637500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 05 — 462.6625 MHz": {
+          "frequency": 462662500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 06 — 462.6875 MHz": {
+          "frequency": 462687500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 07 — 462.7125 MHz": {
+          "frequency": 462712500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 08 — 467.5625 MHz": {
+          "frequency": 467562500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 09 — 467.5875 MHz": {
+          "frequency": 467587500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 10 — 467.6125 MHz": {
+          "frequency": 467612500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 11 — 467.6375 MHz": {
+          "frequency": 467637500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 12 — 467.6625 MHz": {
+          "frequency": 467662500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 13 — 467.6875 MHz": {
+          "frequency": 467687500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 14 — 467.7125 MHz": {
+          "frequency": 467712500,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 15 — 462.5500 MHz": {
+          "frequency": 462550000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 16 — 462.5750 MHz": {
+          "frequency": 462575000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 17 — 462.6000 MHz": {
+          "frequency": 462600000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 18 — 462.6250 MHz": {
+          "frequency": 462625000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 19 — 462.6500 MHz": {
+          "frequency": 462650000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 20 — 462.6750 MHz — unofficial travel / emergency": {
+          "frequency": 462675000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 21 — 462.7000 MHz": {
+          "frequency": 462700000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "FRS/GMRS Ch 22 — 462.7250 MHz": {
+          "frequency": 462725000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    },
+    "MURS — All 5 Channels": {
+      "showOnWaterfall": true,
+      "bookmarks": {
+        "MURS Ch 1 — 151.820 MHz": {
+          "frequency": 151820000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "MURS Ch 2 — 151.880 MHz": {
+          "frequency": 151880000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "MURS Ch 3 — 151.940 MHz": {
+          "frequency": 151940000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "MURS Ch 4 — 154.570 MHz": {
+          "frequency": 154570000,
+          "bandwidth": 12500,
+          "mode": 0
+        },
+        "MURS Ch 5 — 154.600 MHz": {
+          "frequency": 154600000,
+          "bandwidth": 12500,
+          "mode": 0
+        }
+      }
+    }
+  }
+}

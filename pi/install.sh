@@ -19,8 +19,15 @@
 # ~/.local/bin/sdrpp-update) runs, after fetching the CURRENT
 # version of this file from GitHub.
 #
+# The Gh0st 28630 preset pack (pi/presets/) is applied at the end of
+# every full install, and can be applied on its own with
+# --presets-only (no rebuild): the bandplan file is copied into
+# <prefix>/share/sdrpp/bandplans/ and the bookmark lists are MERGED
+# into ~/.config/sdrpp (existing user lists preserved, backups made)
+# by pi/presets/apply_presets.py.
+#
 # Usage:
-#   bash install.sh [--dry-run] [--shortcut-only] [--jobs N]
+#   bash install.sh [--dry-run] [--shortcut-only] [--presets-only] [--jobs N]
 #
 # Environment overrides:
 #   SDRPP_JOBS=N        parallel build jobs (default: auto)
@@ -37,12 +44,14 @@ SRC_DIR="${SDRPP_SRC:-$HOME/SDRPlusPlus}"
 OS_RELEASE_FILE="${OS_RELEASE_FILE:-/etc/os-release}"
 DRY_RUN=0
 SHORTCUT_ONLY=0
+PRESETS_ONLY=0
 JOBS="${SDRPP_JOBS:-}"
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --dry-run) DRY_RUN=1 ;;
         --shortcut-only) SHORTCUT_ONLY=1 ;;
+        --presets-only) PRESETS_ONLY=1 ;;
         --jobs) shift; JOBS="${1:-}" ;;
         --jobs=*) JOBS="${1#--jobs=}" ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
@@ -63,6 +72,70 @@ run() {
         echo "[dry-run] $*"
     else
         "$@"
+    fi
+}
+
+# ------------------------------------------------------------------
+# Presets: the Gh0st 28630 pack (bandplan + bookmark lists)
+# ------------------------------------------------------------------
+PRESET_TMP=""
+
+# fetch_preset_file <repo-path> <dest> -- same reliable contents-API
+# form (with raw fallback) the update stub uses for the installer.
+fetch_preset_file() {
+    local path="$1" dest="$2"
+    curl -fsSL -H 'Accept: application/vnd.github.raw+json' \
+        "https://api.github.com/repos/fixxxxer101/SDRPlusPlus/contents/$path?ref=$BRANCH" \
+        -o "$dest" 2>/dev/null \
+    || curl -fsSL "https://raw.githubusercontent.com/fixxxxer101/SDRPlusPlus/$BRANCH/$path" \
+        -o "$dest"
+}
+
+# resolve_presets_dir -- where the pack files live for this run:
+# next to this script (clone), in an existing clone, or fetched fresh
+# from GitHub (curl|bash and update-stub runs have no local script dir).
+resolve_presets_dir() {
+    local script_dir=""
+    if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+        script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    fi
+    if [ -n "$script_dir" ] && [ -f "$script_dir/presets/bookmarks.json" ]; then
+        echo "$script_dir/presets"
+        return 0
+    fi
+    if [ -f "$SRC_DIR/pi/presets/bookmarks.json" ]; then
+        echo "$SRC_DIR/pi/presets"
+        return 0
+    fi
+    PRESET_TMP="$(mktemp -d)"
+    local f
+    for f in bookmarks.json bandplan_28630.json apply_presets.py; do
+        if ! fetch_preset_file "pi/presets/$f" "$PRESET_TMP/$f"; then
+            echo "[sdrpp-pi] ERROR: could not fetch pi/presets/$f from GitHub" >&2
+            return 1
+        fi
+    done
+    echo "$PRESET_TMP"
+}
+
+apply_presets() {
+    local presets_dir
+    presets_dir="$(resolve_presets_dir)" || exit 1
+    local bandplan_dest="$PREFIX/share/sdrpp/bandplans"
+    if [ "$DRY_RUN" -eq 1 ]; then
+        echo "[dry-run] $SUDO mkdir -p $bandplan_dest"
+        echo "[dry-run] $SUDO cp $presets_dir/bandplan_28630.json $bandplan_dest/gh0st_28630.json"
+        echo "[dry-run] python3 $presets_dir/apply_presets.py --pack-dir $presets_dir (merge into ~/.config/sdrpp)"
+    else
+        $SUDO mkdir -p "$bandplan_dest"
+        $SUDO cp "$presets_dir/bandplan_28630.json" "$bandplan_dest/gh0st_28630.json"
+        log "Bandplan installed: $bandplan_dest/gh0st_28630.json"
+        python3 "$presets_dir/apply_presets.py" --pack-dir "$presets_dir"
+        log "Preset pack applied (Gh0st 28630)"
+    fi
+    if [ -n "$PRESET_TMP" ]; then
+        rm -rf "$PRESET_TMP"
+        PRESET_TMP=""
     fi
 }
 
@@ -127,6 +200,12 @@ if [ "$SHORTCUT_ONLY" -eq 1 ]; then
     exit 0
 fi
 
+if [ "$PRESETS_ONLY" -eq 1 ]; then
+    apply_presets
+    log "Presets-only mode: done (no rebuild)"
+    exit 0
+fi
+
 # ------------------------------------------------------------------
 # Platform checks
 # ------------------------------------------------------------------
@@ -172,7 +251,7 @@ log "Build jobs: $JOBS"
 # the Pi, 2026-11-29: cmake died at dab_decoder without it. A full
 # audit of every enabled module's CMakeLists that same night found
 # codec2 is the ONLY package the lean set was missing.
-DEPS="build-essential cmake git pkg-config \
+DEPS="build-essential cmake git pkg-config python3 \
 libfftw3-dev libglfw3-dev libglew-dev $VOLK_PKG libzstd-dev libspdlog-dev \
 librtaudio-dev portaudio19-dev libcodec2-dev \
 librtlsdr-dev rtl-sdr"
@@ -274,6 +353,7 @@ fi
 
 install_update_stub
 write_desktop_files
+apply_presets
 
 log "DONE -- SDR++ (Gh0st/custom) is installed."
 log "Launch it from the SDR++ desktop icon, or run: $PREFIX/bin/sdrpp"
